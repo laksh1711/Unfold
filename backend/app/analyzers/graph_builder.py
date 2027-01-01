@@ -314,7 +314,8 @@ def _build_overview(files: list[dict[str, Any]], edges: list[dict[str, Any]]) ->
     for file in files:
         parts = file["path"].split("/")
         if len(parts) == 1:
-            key = "root"
+            # A slash cannot be a directory name in a repository-relative path.
+            key = "/"
             label = "Root"
         else:
             key = parts[0]
@@ -325,7 +326,7 @@ def _build_overview(files: list[dict[str, Any]], edges: list[dict[str, Any]]) ->
             {
                 "id": f"module-{file_id_for(key)}",
                 "name": label,
-                "path": key if key != "root" else "",
+                "path": key,
                 "fileIds": [],
                 "categories": defaultdict(int),
                 "loc": 0,
